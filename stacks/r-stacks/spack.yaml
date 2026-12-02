@@ -14,14 +14,14 @@ spack:
   - group: R stacks
     specs:
     - matrix:
-      - - rtidyverse@2.0.0_R4.6.1 ^r/syb3ml3
-        - rtidyverse@2.0.0_R4.5.3 ^r/vz5no6r
-        - rgeospatial@1.5-18_R4.5.3 ^r/vz5no6r 
-        - rgeospatial@1.5-18_R4.6.1 ^r/syb3ml3
+      - - rtidyverse@2.0.0_R4.6.1 ^r/hf7bwb3
+        - rtidyverse@2.0.0_R4.5.3 ^r/vsjdtc5
+        - rgeospatial@1.5-18_R4.5.3 ^r/vsjdtc5 
+        - rgeospatial@1.5-18_R4.6.1 ^r/hf7bwb3
         - rseurat@5.5.1_R4.6.1
         - rglmgampoi@1.24.0_R4.6.1 
         - rchipenrich@2.36.0_R4.6.1 
-        - gdal/y6croxy
+        - gdal/exyeagy
       - - '%c,cxx=gcc@14.4.0'
     override:
       packages:
@@ -69,7 +69,7 @@ spack:
   - group: R archr
     specs:
     - matrix:
-      - - rarchr@1.0.3_R4.6.1 ^r/syb3ml3
+      - - rarchr@1.0.3_R4.6.1 ^r/hf7bwb3
       - - '%c,cxx=gcc@14.4.0'
     override:
       packages:
@@ -85,8 +85,8 @@ spack:
   - group: R non-mpi
     specs:
     - matrix:
-      - - rmonocle3@1.4.27_R4.6.1 ^r/syb3ml3
-        - gdal/cxxmf2n
+      - - rmonocle3@1.4.27_R4.6.1 ^r/hf7bwb3
+        - gdal/y3lenim
       - - '%c,cxx=gcc@14.4.0'
     override:
       packages:

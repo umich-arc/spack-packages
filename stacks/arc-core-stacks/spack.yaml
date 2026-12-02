@@ -15,14 +15,15 @@ spack:
   ##########################################################################################
   - group: Base-GCC14-Compiler
     specs:
+    - jq
     - argtable cflags="-Wno-error=implicit-function-declaration"
     - gcc@14.4.0
     - python@3.15.1
     - python@3.14.9
     - python@3.13.17
     - miniforge3@26.3.2-3+notebook+pytorch pytorch-cuda=13
-    - armadillo ^flexiblas
-    - flexiblas@3.4.2
+    - armadillo ^flexiblas+arc
+    - flexiblas@3.5.0+arc
     - boost@1.90.0~mpi
     - boost@1.89.0~mpi
     - geos@3.14.1
@@ -100,6 +101,9 @@ spack:
           require:
           - "+arc"
           - one_of: ["@3.13.17", "@3.14.9", "@3.15.1"]
+        flexiblas:
+          require:
+          - "+arc"
         openmpi:
           require:
           - "+arc"

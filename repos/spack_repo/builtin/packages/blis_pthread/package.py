@@ -80,6 +80,18 @@ class BlisPthread(BlisBase):
             config_args.append("--disable-scalapack-compat")
         return config_args
 
+    def build(self, spec, prefix):
+        if spec.satisfies("%c=aocc"):
+            make("CC_VENDOR=aocc")
+        else:
+            make()
+            
+    def install(self, spec, prefix):
+        if spec.satisfies("%c=aocc"):
+            make("CC_VENDOR=aocc", "install")
+        else:
+            make("install")
+
     @run_after("install")
     def symlink_blis(self):
         symlink(os.path.join(self.prefix.lib, "libblis.so"), os.path.join(self.prefix.lib, "libblisp.so"))

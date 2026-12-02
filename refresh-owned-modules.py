@@ -119,6 +119,17 @@ with tempfile.NamedTemporaryFile(mode="w", suffix=".json") as ownership:
             *("/" + h for h in owned[start : start + 100]),
         ]
         if args.apply:
-            subprocess.run(command, check=True, env=refresh_env)
+            # Spack reports individual module write failures on stderr even when it exits 0.
+            with subprocess.Popen(
+                command, env=refresh_env, stderr=subprocess.PIPE, text=True
+            ) as process:
+                write_failed = False
+                for line in process.stderr:
+                    sys.stderr.write(line)
+                    if "some module files could not be written" in line:
+                        write_failed = True
+                status = process.wait()
+            if status or write_failed:
+                raise SystemExit(status or 1)
         else:
             print(shlex.join(command))

@@ -31,7 +31,7 @@ spack:
     - dorado@2.1
     - elastix@5.2.0
     - plink2 ^openblas
-    - gatk@4.5.0.0+r ^r/syb3ml3 
+    - gatk@4.5.0.0+r ^r/hf7bwb3 
     - mothur@1.48.0+boost+gsl+hdf5 ^usearch@12 #^boost/5lk5ivr
     - rdeseq2@1.52
     - rsem ^zlib
@@ -52,7 +52,7 @@ spack:
     - mafft
     - mrbayes~mpi
     - sage ^rust@1.97.1
-    - spades cxxflags="-mno-avx512f" ^python+arc ^aocc
+    - spades cxxflags="-mno-avx512f" ^python+arc ^aocc@5
     - subread
     - picard
     - vcftools
@@ -60,7 +60,7 @@ spack:
     #- py-quast ^mummer/i2fdrm6
     - glimmer
     - mummer
-    - py-nanoplot ^flexiblas
+    - py-nanoplot ^flexiblas+arc
     - py-multiqc ^python@3.13.17+arc
     override:
       packages:

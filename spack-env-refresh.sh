@@ -4,7 +4,8 @@
 # Keep this order: downstream environments must not rewrite parent modules.
 set -uo pipefail
 
-script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+script_path=$(readlink -f -- "${BASH_SOURCE[0]}") || exit 1
+script_dir=$(dirname -- "$script_path")
 environments=(arc-core-stacks arc-aocc-stacks r-stacks bioinformatics py-stacks arc-gcc10-stacks arc-gcc12-stacks arc-nvhpc-stacks)
 if (($# > 1)); then
     printf 'Usage: %s [environment]\n' "$0" >&2
@@ -46,5 +47,12 @@ done
 
 if ((${#failed[@]})); then
     printf 'Module refresh failed: %s\n' "${failed[@]}" >&2
+    exit 1
+fi
+
+# Orphan status depends on the full environment inventory, even for a single-env refresh.
+if ! "${SPACK_COMMAND:-spack}" -E python "$script_dir/prune-orphaned-modules.py" \
+    "${environments[@]}"; then
+    printf 'Orphaned module cleanup failed.\n' >&2
     exit 1
 fi
