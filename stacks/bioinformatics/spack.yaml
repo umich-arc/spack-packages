@@ -63,6 +63,7 @@ spack:
     - py-nanoplot ^flexiblas+arc
     - py-multiqc ^python@3.13.17+arc
     - c3d
+    - augustus
     override:
       packages:
         c:

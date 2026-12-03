@@ -28,6 +28,7 @@ spack:
     - py-scikit-image
     - py-scikit-learn
     - py-xarray
+    - py-cutadapt
     override:
       packages:
         c:
@@ -75,6 +76,7 @@ spack:
           py-scikit-learn: scikit-learn/{version}-py{^python.version}
           py-scipy: scipy/{version}-py{^python.version}
           py-xarray: xarray/{version}-py{^python.version}
+          py-cutadapt: cutadapt/{version}-py{^python.version}
         hash_length: 0
         hide_implicits: true
         core_compilers:
