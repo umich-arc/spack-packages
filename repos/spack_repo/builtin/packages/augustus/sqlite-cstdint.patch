@@ -1,0 +1,20 @@
+--- a/include/sqliteDB.hh
++++ b/include/sqliteDB.hh
+@@ -8,6 +8,7 @@
+ #ifndef __SQLITEDB_H__
+ #define __SQLITEDB_H__
+ 
++#include <cstdint>
+ #include <string>
+ #include <vector>
+ #include <sqlite3.h>
+--- a/auxprogs/homGeneMapping/include/sqliteDB.hh
++++ b/auxprogs/homGeneMapping/include/sqliteDB.hh
+@@ -10,6 +10,7 @@
+ #ifndef __SQLITEDB_H__
+ #define __SQLITEDB_H__
+ 
++#include <cstdint>
+ #include <string>
+ #include <vector>
+ #include <sqlite3.h>

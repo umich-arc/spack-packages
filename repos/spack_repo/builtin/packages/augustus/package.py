@@ -71,6 +71,9 @@ class Augustus(MakefilePackage):
     # corresponding environment variable
     patch("bam2wig_Makefile.patch", when="@3.4.0")
 
+    # Both SQLite wrappers use uint64_t and need to include its declaration.
+    patch("sqlite-cstdint.patch", when="@=3.5.0")
+
     # bam2wig links samtools' libbam.a, which calls bam_name2id. This became a static
     # inline in htslib 1.10. Only 2 versions of augustus are affected. Earlier ones don't
     # build bam2wig and 3.4.0+ links -lhts only.
