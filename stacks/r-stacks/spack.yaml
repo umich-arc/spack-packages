@@ -14,10 +14,10 @@ spack:
   - group: R stacks
     specs:
     - matrix:
-      - - rtidyverse@2.0.0_R4.6.1 ^r/hf7bwb3
-        - rtidyverse@2.0.0_R4.5.3 ^r/vsjdtc5
-        - rgeospatial@1.5-18_R4.5.3 ^r/vsjdtc5 
-        - rgeospatial@1.5-18_R4.6.1 ^r/hf7bwb3
+      - - rtidyverse@2.0.0_R4.6.1 ^r/[arc-core-stacks::r@=4.6.1]
+        - rtidyverse@2.0.0_R4.5.3 ^r/[arc-core-stacks::r@=4.5.3]
+        - rgeospatial@1.5-18_R4.5.3 ^r/[arc-core-stacks::r@=4.5.3]
+        - rgeospatial@1.5-18_R4.6.1 ^r/[arc-core-stacks::r@=4.6.1]
         - rseurat@5.5.1_R4.6.1
         - rglmgampoi@1.24.0_R4.6.1 
         - rchipenrich@2.36.0_R4.6.1 

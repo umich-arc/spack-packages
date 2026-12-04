@@ -55,10 +55,10 @@ class Trinity(MakefilePackage):
     depends_on("bowtie2")
     depends_on("jellyfish")
     depends_on("salmon@:1.10.3")
-    depends_on("perl+threads", type=("build", "run"))
+    #depends_on("perl+threads", type=("build", "run"))
     depends_on("autoconf", type="build")
     depends_on("automake", type="build")
-    depends_on("libtool", type="build")
+    #depends_on("libtool", type="build")
 
     # There is no documented list of these deps, but they're in the Dockerfile
     #  and we have runtime errors without them
@@ -74,7 +74,7 @@ class Trinity(MakefilePackage):
     depends_on("blast-plus", type="run")
     depends_on("bowtie", type="run")
     depends_on("r", type="run")
-    depends_on("r-tidyverse", type="run")
+    depends_on("rtidyverse", type="run")
     depends_on("r-edger", type="run")
     depends_on("r-deseq2", type="run")
     depends_on("r-ape", type="run")

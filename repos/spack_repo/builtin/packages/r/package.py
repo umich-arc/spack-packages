@@ -8,6 +8,7 @@ import re
 from spack_repo.builtin.build_systems.autotools import AutotoolsPackage
 
 from spack.package import *
+from spack.archspec import microarchitecture_flags
 
 
 class R(AutotoolsPackage):
@@ -165,14 +166,13 @@ class R(AutotoolsPackage):
 
     @property
     def etcdir(self):
-        return join_path(prefix, "rlib", "R", "etc")
+        return join_path(self.prefix, "rlib", "R", "etc")
 
     def setup_build_environment(self, env: EnvironmentModifications) -> None:
+        env.set("TZ", "UTC")
         if self.spec.satisfies("+arc"):
-            arc_flags = "-O3 -mtune=native"
-            env.set("CFLAGS", arc_flags)
-            env.set("CPPFLAGS", arc_flags)
-            env.set("FFLAGS", arc_flags)
+            for flag in ("CFLAGS", "CXXFLAGS", "FFLAGS", "FCFLAGS"):
+                env.set(flag, "-O3")
             env.set("R_PAPERSIZE", "letter")
             env.set("FLEXIBLAS_ROOT", self.spec["blas"].prefix)
 
@@ -282,6 +282,40 @@ class R(AutotoolsPackage):
     # To respect order of execution, we should filter after we made the copy above
     filter_compiler_wrappers("Makeconf", relative_root=os.path.join("rlib", "R", "etc"))
 
+    @property
+    def site_makevars(self):
+        return join_path(self.etcdir, "Makevars.site")
+
+    @run_after("install")
+    def configure_makevars(self):
+        """Preserve R's site file and append compiler-specific target flags."""
+        groups = {
+            "c": ("CFLAGS",),
+            "cxx": ("CXXFLAGS", "CXX11FLAGS", "CXX14FLAGS", "CXX17FLAGS",
+                    "CXX20FLAGS", "CXX23FLAGS", "CXX26FLAGS"),
+            "fortran": ("FFLAGS", "FCFLAGS"),
+        }
+        begin = "# BEGIN Spack target flags"
+        end = "# END Spack target flags"
+        lines = [begin]
+        for language, variables in groups.items():
+            arch_flags = microarchitecture_flags(self.spec, language)
+            if arch_flags:
+                for variable in variables:
+                    lines.append(f"{variable} += {arch_flags}")
+        lines.append(end)
+
+        # Replace our previous block on reruns, preserving other site settings.
+        existing = ""
+        if os.path.isfile(self.site_makevars):
+            with open(self.site_makevars, encoding="utf-8") as stream:
+                existing = stream.read()
+        existing = re.sub(
+            rf"(?ms)^{re.escape(begin)}\n.*?^{re.escape(end)}\n?", "", existing
+        )
+        with open(self.site_makevars, "w", encoding="utf-8") as stream:
+            stream.write(existing.rstrip() + "\n\n" + "\n".join(lines) + "\n")
+
     @run_after("install")
     def install_arc_r_packages(self):
         if "~arc" in self.spec:
@@ -290,14 +324,18 @@ class R(AutotoolsPackage):
         r_library = join_path(self.prefix, self.r_lib_dir)
         mkdirp(r_library)
         rscript = Executable(join_path(self.prefix.bin, "Rscript"))
+        rscript.add_default_env("R_MAKEVARS_SITE", self.site_makevars)
+        rscript.add_default_env("R_MAKEVARS_USER", os.devnull)
+        rscript.add_default_env("R_LIBS_USER", "")
         packages = "c(%s)" % ", ".join("'%s'" % x for x in self.arc_r_packages)
 
         rscript(
+            "--vanilla",
             "-e",
             (
                 "options(timeout=600); Sys.setenv(R_LIBS_USER=''); "
                 "packages <- %s; "
-                "install.packages(packages, lib='%s', repos='%s', Ncpus=1, "
+                "install.packages(packages, lib='%s', repos='%s', Ncpus=1, type='source', "
                 "dependencies=c('Depends', 'Imports', 'LinkingTo')); "
                 "missing <- setdiff(packages, rownames(installed.packages(lib.loc='%s'))); "
                 "if (length(missing)) stop("
@@ -330,16 +368,13 @@ class R(AutotoolsPackage):
         # to ensure that it does not point to a directory that may contain R
         # packages.
         env.set("R_LIBS_USER", "")
-        env.set("R_MAKEVARS_SITE", join_path(self.etcdir, "Makeconf.spack"))
+        env.set("R_MAKEVARS_SITE", self.site_makevars)
+        env.set("R_MAKEVARS_USER", os.devnull)
 
         # Use the number of make_jobs set in spack. The make program will
         # determine how many jobs can actually be started.
         env.set("MAKEFLAGS", f"-j{make_jobs}")
         env.set("R_HOME", join_path(self.prefix, "rlib", "R"))
-
-    def setup_build_environment(self, env: EnvironmentModifications) -> None:
-        # Standardize the timezone for the builds
-        env.set("TZ", "UTC")
 
     def setup_dependent_run_environment(
         self, env: EnvironmentModifications, dependent_spec: Spec
