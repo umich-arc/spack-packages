@@ -69,7 +69,7 @@ spack:
   - group: R archr
     specs:
     - matrix:
-      - - rarchr@1.0.3_R4.6.1 ^r/hf7bwb3
+      - - rarchr@1.0.3_R4.6.1 ^r/[arc-core-stacks::r@=4.6.1]
       - - '%c,cxx=gcc@14.4.0'
     override:
       packages:
@@ -85,8 +85,9 @@ spack:
   - group: R non-mpi
     specs:
     - matrix:
-      - - rmonocle3@1.4.27_R4.6.1 ^r/hf7bwb3
-        - gdal/y3lenim
+      - - rmonocle3@1.4.27_R4.6.1 ^r/[arc-core-stacks::r@=4.6.1]
+        #- gdal/y3lenim
+        - gdal/[r-stacks::gdal@=3.13.3]
       - - '%c,cxx=gcc@14.4.0'
     override:
       packages:
