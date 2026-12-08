@@ -29,6 +29,7 @@ spack:
     - py-scikit-learn
     - py-xarray
     - py-cutadapt
+    - topaz
     override:
       packages:
         c:
