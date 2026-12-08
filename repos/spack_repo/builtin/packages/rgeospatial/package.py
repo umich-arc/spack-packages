@@ -35,6 +35,7 @@ class Rgeospatial(RCollectivePackage):
         "gdalUtilities",
         "mapview",
         "tigris",
+        "ncdf4",
     )
 
     depends_on("r@4.6.1", when="@1.5-18_R4.6.1", type=("build", "run"))
