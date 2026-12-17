@@ -89,6 +89,7 @@ spack:
     - llama-cpp@0.6.0 ^openblas/ndsuya3
     - trilinos+boost ^kokkos
     - patchelf
+    - apptainer@1.6.1 ~suid~libsubid 
     override:
       packages:
         c:
@@ -182,6 +183,26 @@ spack:
         openmpi:
           require:
           - "+arc"
+  packages:
+    gocryptfs:
+      package_attributes:
+        build_args: ["-buildvcs=false"]
+    go-md2man:
+      package_attributes:
+        build_args: ["-buildvcs=false"]
+    apptainer:
+      package_attributes:
+        build_targets:
+          - "-C"
+          - "builddir"
+          - "parallel=False"
+          - "GOFLAGS=-buildvcs=false"
+        install_targets:
+          - "install"
+          - "-C"
+          - "builddir"
+          - "parallel=False"
+          - "GOFLAGS=-buildvcs=false"
   concretizer:
     unify: false
     reuse: true

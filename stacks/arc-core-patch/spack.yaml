@@ -1,0 +1,59 @@
+# This is a Spack Environment file.
+#
+# It describes a set of packages to be installed, along with
+# configuration settings.
+spack:
+  config:
+      install_tree:
+        root: /sw/spack/opt/pkgs
+  #mirrors:
+  #  buildcache: file:///sw/spack/buildcache
+  view: false
+  specs:
+  ##########################################################################################
+  #                                       Software                                         #
+  ##########################################################################################
+  - group: Patched applications for Base -GCC14-Compiler
+    specs:
+    - openmpi
+    override:
+      packages:
+        c:
+          prefer: [gcc@14.4.0]
+        cxx:
+          prefer: [gcc@14.4.0]
+        fortran:
+          prefer: [gcc@14.4.0]
+        python:
+          require:
+          - "+arc"
+          - one_of: ["@3.13.17", "@3.14.9", "@3.15.1"]
+        flexiblas:
+          require:
+          - "+arc"
+        openmpi:
+          require:
+          - "+arc"
+        r:
+          require:
+          - "+arc+X"
+        hdf5:
+          prefer:
+          - "@2.1"
+          - "+cxx+fortran+hl+mpi+szip"
+        boost:
+          prefer:
+          - "~mpi"
+  concretizer:
+    unify: false
+    reuse: true
+    ##########################################################################################
+    #                                         Modules                                        #
+    ##########################################################################################
+  modules::
+    default:
+      enable: []
+      lmod:
+        exclude: ['*']
+      tcl:
+        exclude: ['*']
