@@ -30,6 +30,7 @@ spack:
     - openmpi@5.0.10
     - mvapich2
     - openmpi@5.0.10 +cuda ^cuda@13.3.0 ^ucx+rc+ud+dc+cuda+gdrcopy+verbs+mlx5_dv ^gdrcopy+cuda cuda_arch=80,90,120
+    - openmpi@5.0.11 +cuda ^cuda@13.5.1 ^ucx+rc+ud+dc+cuda+gdrcopy+verbs+mlx5_dv ^gdrcopy+cuda cuda_arch=80,90,120
     - openblas@0.3.33
     - netlib-lapack@3.12.1
     - libaec@1.1.4
@@ -54,6 +55,7 @@ spack:
     - py-mpi4py ^python@3.13.17 ^openmpi@5.0.10
     - fiji@2026.03.07
     - cuda@13.3.0
+    - cuda@13.5.1
     - fftw~mpi
     - fftw+mpi
     - fftw+mpi ^mvapich2
@@ -236,6 +238,8 @@ spack:
           py-scipy: scipy/{version}-py{^python.version}
           boost/zfacc: 'boost/{version}-trilinos'
           openmpi+cuda: 'openmpi/{version}-cuda'
+          gdrcopy^cuda@13.5.1: 'gdrcopy/{version}-cuda13.5'
+          ucx^gdrcopy^cuda@13.5.1: 'ucx/{version}-cuda13.5'
         glew:
           suffixes:
             '^glx': glx

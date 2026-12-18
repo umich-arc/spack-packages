@@ -22,7 +22,14 @@ from spack.package import *
 #  - package key must be in the form '{os}-{arch}' where 'os' is in the
 #    format returned by platform.system() and 'arch' by platform.machine()
 
+
 _versions = {
+    "13.5.1": {
+        "Linux-x86_64": (
+            "af898bfae25922d1b8b2b2a3be6efb90efb7dbef2b7a81b44e8a928f788c18ea",
+            "https://developer.download.nvidia.com/compute/cuda/13.5.1/local_installers/cuda_13.5.1_linux.run",
+            ),
+        },
     "13.4.1": {
         "Linux-aarch64": (
             "b5f51c726a1e02a0d97a6fd9be2e3e8a95e0d200a031f6ce108559735276c66b",
