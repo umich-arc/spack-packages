@@ -95,6 +95,8 @@ class PakPackage(Package):
     extends("r")
     depends_on("gmake", type="build")
 
+    # Optional R package in the Spack source stage, after patching.
+    pak_local_root = None
     r_dependencies = ()
     r_github_dependencies = {}
     r_repositories = {"CRAN": "https://cloud.r-project.org"}
@@ -121,6 +123,12 @@ class PakBuilder(BuilderWithDefaults):
 
     def install(self, pkg, spec, prefix):
         names, pinned, refs, repos = collection_inputs(pkg)
+        local_root = getattr(pkg, "pak_local_root", None)
+        if local_root:
+            if local_root in names or not re.fullmatch(r"[A-Za-z][A-Za-z0-9.]*", local_root):
+                raise ValueError("invalid or duplicate local R package name")
+            names.append(local_root)
+            refs.append(f"{local_root}=local::{pkg.stage.source_path}")
         source_lock = None
         if pkg.pak_lockfile:
             source_lock = os.path.abspath(join_path(pkg.stage.source_path, pkg.pak_lockfile))
