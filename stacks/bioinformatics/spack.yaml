@@ -64,6 +64,7 @@ spack:
     - py-multiqc ^python@3.13.17+arc
     - c3d
     - augustus
+    - alphafold3@3.0.5
     override:
       packages:
         c:
