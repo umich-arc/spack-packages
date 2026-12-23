@@ -21,6 +21,7 @@ spack:
         - rseurat@5.5.1_R4.6.1
         - rglmgampoi@1.24.0_R4.6.1 
         - rchipenrich@2.36.0_R4.6.1 
+        - rpowsimr@git_d9e49ac_R4.6.1 build_system=pak
         - gdal/exyeagy
       - - '%c,cxx=gcc@14.4.0'
     override:

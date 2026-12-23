@@ -82,3 +82,16 @@ def test_missing_lockfile_fails_before_install(tmp_path):
     with pytest.raises(ValueError, match="does not exist"):
         PakBuilder.install(None, pkg, None, str(tmp_path / "prefix"))
     assert not (tmp_path / "library").exists()
+
+
+def test_local_root(tmp_path):
+    pkg = package(tmp_path, pak_local_root="powsimR")
+    calls = []
+    pkg.module.R = lambda *args: calls.append(args)
+    PakBuilder.install(None, pkg, None, str(tmp_path / "prefix"))
+    script = Path(calls[0][-1]).read_text()
+    assert f"powsimR=local::{tmp_path}" in script
+    assert 'c("tidyverse", "powsimR")' in script
+    pkg.pak_local_root = "tidyverse"
+    with pytest.raises(ValueError, match="duplicate"):
+        PakBuilder.install(None, pkg, None, str(tmp_path / "prefix"))
