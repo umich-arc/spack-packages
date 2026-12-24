@@ -30,6 +30,12 @@ spack:
     - py-xarray
     - py-cutadapt
     - topaz
+    - scientificpython@3.14
+    - scientificpython@3.14ut
+    - scientificpython@3.13
+    - scientificpython@3.12
+    - scientificpython@3.11
+
     override:
       packages:
         c:
@@ -94,7 +100,7 @@ spack:
         - autoconf
         - compiler-wrapper
         - util-macros
-        - poppler-data        
+        - poppler-data
         - python-venv
         gcc-runtime:
           template: gcc-runtime.lua
