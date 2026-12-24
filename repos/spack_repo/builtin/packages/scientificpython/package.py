@@ -3,7 +3,7 @@ from spack_repo.builtin.build_systems.python import PythonCollectivePackage
 from spack.package import *
 
 
-class Arcpy(PythonCollectivePackage):
+class Scientificpython(PythonCollectivePackage):
     """ARC centrally supported Python software stack."""
 
     homepage = "https://arc.umich.edu"
